@@ -12,7 +12,7 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="bg-[#fcfbf9] text-gray-900 font-body relative overflow-x-hidden selection:bg-[#cc9955] selection:text-white">
+    <div className="bg-[#FAFBFD] text-[#14213D] font-jakarta relative overflow-x-hidden selection:bg-[#5546D7] selection:text-white">
       {/* Floating quick social contact bar */}
       <FloatingSocialBar />
 

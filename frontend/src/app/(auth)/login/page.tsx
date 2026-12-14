@@ -51,55 +51,57 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-sm px-4 py-16">
-      <h1 className="mb-6 text-2xl font-bold">Sign in</h1>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="mb-1 block text-sm">Email</label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded border border-line px-3 py-2"
-          />
-        </div>
-        <div>
-          <label className="mb-1 block text-sm">Password</label>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded border border-line px-3 py-2"
-          />
-        </div>
+    <div className="bg-[#FAFBFD] min-h-[calc(100vh-160px)] px-4 py-12 sm:py-16">
+      <div className="mx-auto max-w-md rounded-[16px] border border-[#E2E8F0] bg-white p-6 sm:p-8 shadow-xs">
+        <h1 className="mb-6 text-[28px] font-extrabold text-[#14213D] tracking-tight">Sign in</h1>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold text-[#14213D]">Email</label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full rounded-[8px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#14213D] focus:border-[#5546D7] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-semibold text-[#14213D]">Password</label>
+            <input
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-[8px] border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#14213D] focus:border-[#5546D7] focus:outline-none"
+            />
+          </div>
 
-        {/* reCAPTCHA v2 Widget */}
-        <div className="flex justify-center ">
-          <ReCAPTCHA
-            ref={recaptchaRef}
-            sitekey={RECAPTCHA_SITE_KEY}
-            onChange={(token) => setCaptchaToken(token)}
-            onExpired={() => setCaptchaToken(null)}
-          />
-        </div>
+          {/* reCAPTCHA v2 Widget */}
+          <div className="flex justify-center pt-1">
+            <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={RECAPTCHA_SITE_KEY}
+              onChange={(token) => setCaptchaToken(token)}
+              onExpired={() => setCaptchaToken(null)}
+            />
+          </div>
 
-        {error && <p className="text-sm text-danger">{error}</p>}
-        <button
-          type="submit"
-          disabled={loading || !captchaToken}
-          className="w-full rounded bg-brand-600 py-2.5 text-white hover:bg-brand-700 disabled:opacity-50"
-        >
-          {loading ? "Signing in…" : "Sign in"}
-        </button>
-      </form>
-      <p className="mt-4 text-sm text-muted">
-        No account?{" "}
-        <Link href="/register" className="text-brand-600 underline">
-          Register
-        </Link>
-      </p>
+          {error && <p className="text-sm font-medium text-[#A5251B]">{error}</p>}
+          <button
+            type="submit"
+            disabled={loading || !captchaToken}
+            className="w-full rounded-[10px] bg-[#5546D7] py-3 text-sm font-semibold text-white hover:bg-[#4638C2] active:bg-[#392CA6] disabled:opacity-50 transition-colors cursor-pointer"
+          >
+            {loading ? "Signing in…" : "Sign in"}
+          </button>
+        </form>
+        <p className="mt-5 text-sm text-[#475569]">
+          No account?{" "}
+          <Link href="/register" className="font-semibold text-[#5546D7] hover:underline">
+            Register
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

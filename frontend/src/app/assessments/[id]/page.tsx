@@ -47,55 +47,61 @@ export default function AssessmentPage() {
     }
   }
 
-  if (isLoading || !assessment) return <p className="text-muted">Loading assessment…</p>;
+  if (isLoading || !assessment) return <p className="text-[#475569] py-12 text-center">Loading assessment…</p>;
 
   if (result) {
     return (
-      <div className="mx-auto max-w-lg text-center">
-        <h1 className="text-3xl">{result.submission.passed ? "You passed 🎉" : "Not quite there yet"}</h1>
-        <p className="mt-3 text-muted">
-          Score: {result.submission.score} / {result.submission.maxScore} ({result.percent}%) — pass mark{" "}
-          {assessment.passPercent}%
-        </p>
-        <button
-          onClick={() => router.back()}
-          className="mt-6 rounded bg-brand-600 px-5 py-2.5 text-white hover:bg-brand-700"
-        >
-          Back to course
-        </button>
+      <div className="mx-auto max-w-lg px-4 py-12 text-center">
+        <div className="rounded-[16px] border border-[#E2E8F0] bg-white p-8">
+          <h1 className="text-3xl font-extrabold text-[#14213D]">
+            {result.submission.passed ? "You passed 🎉" : "Not quite there yet"}
+          </h1>
+          <p className="mt-3 text-[#475569]">
+            Score: {result.submission.score} / {result.submission.maxScore} ({result.percent}%) — pass mark{" "}
+            {assessment.passPercent}%
+          </p>
+          <button
+            onClick={() => router.back()}
+            className="mt-6 rounded-[10px] bg-[#5546D7] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#4638C2] transition-colors cursor-pointer"
+          >
+            Back to course
+          </button>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <h1 className="mb-2 text-2xl">{assessment.title}</h1>
-      <p className="mb-6 text-sm text-muted">Pass mark: {assessment.passPercent}%</p>
+    <div className="mx-auto max-w-2xl px-4 py-10">
+      <div className="rounded-[16px] border border-[#E2E8F0] bg-white p-6 sm:p-8">
+        <h1 className="mb-2 text-2xl font-extrabold text-[#14213D]">{assessment.title}</h1>
+        <p className="mb-6 text-sm text-[#475569]">Pass mark: {assessment.passPercent}%</p>
 
-      <div className="space-y-8">
-        {assessment.questions.map((q, i) => (
-          <div key={q.id}>
-            <p className="mb-3 font-medium">
-              {i + 1}. {q.prompt}
-            </p>
-            <QuestionRenderer
-              question={q}
-              value={answers[q.id]}
-              onChange={(value) => setAnswers((prev) => ({ ...prev, [q.id]: value }))}
-            />
-          </div>
-        ))}
+        <div className="space-y-8">
+          {assessment.questions.map((q, i) => (
+            <div key={q.id}>
+              <p className="mb-3 font-semibold text-[#14213D]">
+                {i + 1}. {q.prompt}
+              </p>
+              <QuestionRenderer
+                question={q}
+                value={answers[q.id]}
+                onChange={(value) => setAnswers((prev) => ({ ...prev, [q.id]: value }))}
+              />
+            </div>
+          ))}
+        </div>
+
+        {error && <p className="mt-4 text-sm font-medium text-[#A5251B]">{error}</p>}
+
+        <button
+          onClick={handleSubmit}
+          disabled={submitting}
+          className="mt-8 w-full rounded-[10px] bg-[#5546D7] py-3 text-sm font-semibold text-white hover:bg-[#4638C2] disabled:opacity-50 transition-colors cursor-pointer"
+        >
+          {submitting ? "Submitting…" : "Submit assessment"}
+        </button>
       </div>
-
-      {error && <p className="mt-4 text-sm text-danger">{error}</p>}
-
-      <button
-        onClick={handleSubmit}
-        disabled={submitting}
-        className="mt-8 w-full rounded bg-brand-600 py-3 text-white hover:bg-brand-700 disabled:opacity-50"
-      >
-        {submitting ? "Submitting…" : "Submit assessment"}
-      </button>
     </div>
   );
 }

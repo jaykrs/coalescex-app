@@ -79,8 +79,8 @@ export default function LegalPageContent({
   ];
 
   return (
-    <main className="min-h-screen bg-[#fcfbf9] px-4 py-12 sm:px-6 lg:px-8">
-      <article className="mx-auto max-w-4xl space-y-8 rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-10">
+    <div className="min-h-screen bg-[#FAFBFD] px-4 py-12 sm:px-6 lg:px-8">
+      <article className="mx-auto max-w-4xl space-y-8 rounded-[16px] border border-[#E2E8F0] bg-white p-6 sm:p-10">
         {!page ? (
           <div aria-live="polite">
             {error ? (
@@ -227,6 +227,6 @@ export default function LegalPageContent({
           </>
         )}
       </article>
-    </main>
+    </div>
   );
 }

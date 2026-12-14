@@ -1,55 +1,56 @@
 import React from "react";
 import { TESTIMONIAL_BULLETS, TESTIMONIAL_CARDS } from "@/data/home-data";
 
+const AVATAR_TINTS = [
+  "bg-[#E2DFFC] text-[#5546D7]",
+  "bg-[#FFC857] text-[#14213D]",
+  "bg-[#D2F0EC] text-[#0A6B61]",
+];
+
 export function TestimonialsSection() {
   return (
-    <section className="py-16 sm:py-24 bg-linear-to-b from-[#f9f8f6] via-[#f5f2ec] to-[#eee9e0]">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 sm:py-[72px] bg-[#FAFBFD]">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50/80 border border-amber-200/60 shadow-xs mb-3">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#b58342]">
-              Testimonial
-            </span>
-          </div>
+        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+          <span className="inline-block rounded-full bg-[#EEF1F5] px-3.5 py-1 text-[12px] font-bold uppercase tracking-wider text-[#14213D] mb-4">
+            Testimonial
+          </span>
 
-          <div className="w-12 h-0.5 bg-[#cc9955] mx-auto mt-1 mb-5" />
-
-          {/* Bullet Points List styled as sleek chips */}
-          <ul className="flex flex-wrap justify-center gap-2 sm:gap-2.5 text-xs sm:text-sm text-gray-700 max-w-3xl mx-auto">
+          <ul className="flex flex-wrap justify-center gap-2 sm:gap-2.5 text-[13px] sm:text-[14px]">
             {TESTIMONIAL_BULLETS.map((bullet, idx) => (
               <li
                 key={idx}
-                className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/90 border border-amber-100 shadow-xs text-xs sm:text-sm font-medium text-gray-700 hover:border-amber-200 transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] font-medium text-[#14213D]"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#cc9955] shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#12AFA0] shrink-0" />
                 <span>{bullet}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* 3 Testimonial Cards: Left white, Middle dark/featured, Right white */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch pt-4 sm:pt-6">
-          {TESTIMONIAL_CARDS.map((t) => (
+        {/* 3 Testimonial Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          {TESTIMONIAL_CARDS.map((t, idx) => (
             <div
               key={t.id}
-              className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 relative overflow-hidden ${
+              className={`rounded-[16px] p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 relative ${
                 t.isFeatured
-                  ? "bg-linear-to-b from-gray-900 via-[#1a1c22] to-black text-white shadow-2xl border-2 border-[#cc9955]/60 md:-translate-y-2 lg:-translate-y-3 ring-1 ring-white/10"
-                  : "bg-white text-gray-800 shadow-sm border border-gray-150/90 hover:shadow-xl hover:-translate-y-1"
+                  ? "bg-[#14213D] text-white border border-[#14213D] shadow-lg"
+                  : "bg-white text-[#14213D] border border-[#E2E8F0] hover:shadow-md"
               }`}
             >
-              {/* Top featured tag if applicable */}
               {t.isFeatured && (
-                <div className="absolute top-4 right-4 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#cc9955]/20 border border-[#cc9955]/40 text-[11px] font-semibold text-[#eb9a00] uppercase tracking-wider">
-                  Featured Review
+                <div className="mb-3">
+                  <span className="inline-block rounded-full bg-[#FFC857] px-2.5 py-0.5 text-[11px] font-bold text-[#14213D]">
+                    Featured Review
+                  </span>
                 </div>
               )}
 
               <div>
-                {/* 5-Star Rating */}
-                <div className="flex items-center gap-1 mb-4 text-[#eb9a00]">
+                <div className="flex items-center gap-1 mb-4 text-[#FFC857]">
                   {[...Array(5)].map((_, i) => (
                     <svg key={i} className="w-4 h-4 fill-current" viewBox="0 0 20 20">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -57,36 +58,23 @@ export function TestimonialsSection() {
                   ))}
                 </div>
 
-                {/* Quote symbol */}
-                <div
-                  className={`text-3xl font-serif leading-none mb-3 ${
-                    t.isFeatured ? "text-[#cc9955]" : "text-gray-700"
-                  }`}
-                >
-                  “
-                </div>
-
                 <p
-                  className={`text-sm leading-relaxed ${
-                    t.isFeatured ? "text-gray-500" : "text-gray-800"
+                  className={`text-[15px] leading-[1.6] font-normal ${
+                    t.isFeatured ? "text-[#E2E8F0]" : "text-[#475569]"
                   }`}
                 >
-                  {t.quote}
+                  “{t.quote}”
                 </p>
               </div>
 
-              {/* Author Footer */}
               <div
-                className={`mt-6 sm:mt-8 pt-4 sm:pt-5 border-t flex items-center gap-3.5 ${
-                  t.isFeatured ? "border-white/10" : "border-gray-800"
+                className={`mt-6 pt-4 border-t flex items-center gap-3.5 ${
+                  t.isFeatured ? "border-white/15" : "border-[#EEF1F5]"
                 }`}
               >
-                {/* Avatar Initials Circle */}
                 <div
                   className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${
-                    t.isFeatured
-                      ? "bg-linear-to-br from-[#cc9955] to-[#eb9a00] text-gray-950 shadow-md"
-                      : "bg-amber-100/70 text-gray-900 border border-amber-200/50"
+                    AVATAR_TINTS[idx % AVATAR_TINTS.length]
                   }`}
                 >
                   {t.name
@@ -97,15 +85,15 @@ export function TestimonialsSection() {
 
                 <div>
                   <div
-                    className={`font-bold text-sm sm:text-base ${
-                      t.isFeatured ? "text-black" : "text-gray-500"
+                    className={`font-bold text-[15px] ${
+                      t.isFeatured ? "text-white" : "text-[#14213D]"
                     }`}
                   >
                     {t.name}
                   </div>
                   <div
-                    className={`text-xs uppercase tracking-wider font-semibold mt-0.5 ${
-                      t.isFeatured ? "text-[#eb9a00]" : "text-gray-500"
+                    className={`text-[12px] font-semibold mt-0.5 ${
+                      t.isFeatured ? "text-[#12AFA0]" : "text-[#0A6B61]"
                     }`}
                   >
                     {t.role}

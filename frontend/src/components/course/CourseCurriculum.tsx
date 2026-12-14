@@ -98,17 +98,17 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
   return (
     <section id="curriculum" className="scroll-mt-24 space-y-6">
       {/* Header & Stats Banner */}
-      <div className="flex flex-col gap-4 border-b border-line pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#E2E8F0] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF1F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#14213D]">
               📚 Syllabus &amp; Modules
             </span>
           </div>
-          <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">
+          <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D]">
             Course Curriculum
           </h2>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-sm text-[#475569]">
             Structured step-by-step learning path from fundamentals to production mastery.
           </p>
         </div>
@@ -117,42 +117,42 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
         <button
           type="button"
           onClick={toggleAll}
-          className="inline-flex items-center gap-2 self-start rounded-lg border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink shadow-xs hover:bg-paper transition sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 self-start rounded-[10px] border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-semibold text-[#14213D] hover:bg-[#EEF1F5] transition sm:self-auto cursor-pointer"
         >
           <span>{allExpanded ? "− Collapse All" : "+ Expand All"}</span>
-          <span className="text-muted text-[11px]">({sections.length} modules)</span>
+          <span className="text-[#475569] text-[11px]">({sections.length} modules)</span>
         </button>
       </div>
 
       {/* Curriculum Summary Metric Badges */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="rounded-xl border border-line/80 bg-paper/50 p-3.5 text-center transition hover:border-brand-300 hover:bg-paper">
-          <div className="text-xl sm:text-2xl font-black text-ink">{sections.length}</div>
-          <div className="text-xs font-medium text-muted mt-0.5">Course Modules</div>
+        <div className="rounded-[12px] border border-[#E2E8F0] bg-[#EEF1F5]/50 p-3.5 text-center transition hover:border-[#5546D7]/40">
+          <div className="text-xl sm:text-2xl font-black text-[#14213D]">{sections.length}</div>
+          <div className="text-xs font-medium text-[#475569] mt-0.5">Course Modules</div>
         </div>
-        <div className="rounded-xl border border-line/80 bg-paper/50 p-3.5 text-center transition hover:border-brand-300 hover:bg-paper">
-          <div className="text-xl sm:text-2xl font-black text-ink">{totalLessons}</div>
-          <div className="text-xs font-medium text-muted mt-0.5">Total Lessons</div>
+        <div className="rounded-[12px] border border-[#E2E8F0] bg-[#EEF1F5]/50 p-3.5 text-center transition hover:border-[#5546D7]/40">
+          <div className="text-xl sm:text-2xl font-black text-[#14213D]">{totalLessons}</div>
+          <div className="text-xs font-medium text-[#475569] mt-0.5">Total Lessons</div>
         </div>
-        <div className="rounded-xl border border-line/80 bg-paper/50 p-3.5 text-center transition hover:border-brand-300 hover:bg-paper">
-          <div className="text-xl sm:text-2xl font-black text-brand-600">
+        <div className="rounded-[12px] border border-[#E2E8F0] bg-[#EEF1F5]/50 p-3.5 text-center transition hover:border-[#5546D7]/40">
+          <div className="text-xl sm:text-2xl font-black text-[#5546D7]">
             {countsByType.video} Videos
           </div>
-          <div className="text-xs font-medium text-muted mt-0.5">
+          <div className="text-xs font-medium text-[#475569] mt-0.5">
             {countsByType.totalSec > 0 ? formattedTotalTime : "Self-paced"}
           </div>
         </div>
-        <div className="rounded-xl border border-line/80 bg-paper/50 p-3.5 text-center transition hover:border-brand-300 hover:bg-paper">
-          <div className="text-xl sm:text-2xl font-black text-accent">
+        <div className="rounded-[12px] border border-[#E2E8F0] bg-[#EEF1F5]/50 p-3.5 text-center transition hover:border-[#5546D7]/40">
+          <div className="text-xl sm:text-2xl font-black text-[#0A6B61]">
             {countsByType.article + countsByType.pdf + countsByType.assessment}
           </div>
-          <div className="text-xs font-medium text-muted mt-0.5">Articles &amp; Quizzes</div>
+          <div className="text-xs font-medium text-[#475569] mt-0.5">Articles &amp; Quizzes</div>
         </div>
       </div>
 
       {/* Content Type Filter Pills */}
       <div className="flex flex-wrap items-center gap-2 pt-1 pb-2">
-        <span className="text-xs font-semibold text-muted uppercase tracking-wider mr-1">
+        <span className="text-xs font-semibold text-[#475569] uppercase tracking-wider mr-1">
           Filter:
         </span>
         <button
@@ -160,8 +160,8 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
           onClick={() => setSelectedFilter("ALL")}
           className={`rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
             selectedFilter === "ALL"
-              ? "bg-brand-600 text-white shadow-xs"
-              : "border border-line bg-surface text-ink hover:bg-paper"
+              ? "bg-[#5546D7] text-white"
+              : "border border-[#CBD5E1] bg-white text-[#14213D] hover:bg-[#EEF1F5]"
           }`}
         >
           All ({totalLessons})
@@ -173,8 +173,8 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
             onClick={() => setSelectedFilter("VIDEO")}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
               selectedFilter === "VIDEO"
-                ? "bg-brand-600 text-white shadow-xs"
-                : "border border-line bg-surface text-ink hover:bg-paper"
+                ? "bg-[#5546D7] text-white"
+                : "border border-[#CBD5E1] bg-white text-[#14213D] hover:bg-[#EEF1F5]"
             }`}
           >
             <span>▶</span> Videos ({countsByType.video})
@@ -187,8 +187,8 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
             onClick={() => setSelectedFilter("ARTICLE")}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
               selectedFilter === "ARTICLE"
-                ? "bg-teal-700 text-white shadow-xs"
-                : "border border-line bg-surface text-ink hover:bg-paper"
+                ? "bg-[#0A6B61] text-white"
+                : "border border-[#CBD5E1] bg-white text-[#14213D] hover:bg-[#EEF1F5]"
             }`}
           >
             <span>📖</span> Articles ({countsByType.article})
@@ -201,8 +201,8 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
             onClick={() => setSelectedFilter("PDF")}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
               selectedFilter === "PDF"
-                ? "bg-red-700 text-white shadow-xs"
-                : "border border-line bg-surface text-ink hover:bg-paper"
+                ? "bg-[#A5251B] text-white"
+                : "border border-[#CBD5E1] bg-white text-[#14213D] hover:bg-[#EEF1F5]"
             }`}
           >
             <span>📑</span> PDFs ({countsByType.pdf})
@@ -215,8 +215,8 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
             onClick={() => setSelectedFilter("ASSESSMENT")}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
               selectedFilter === "ASSESSMENT"
-                ? "bg-amber-600 text-white shadow-xs"
-                : "border border-line bg-surface text-ink hover:bg-paper"
+                ? "bg-[#FFC857] text-[#14213D]"
+                : "border border-[#CBD5E1] bg-white text-[#14213D] hover:bg-[#EEF1F5]"
             }`}
           >
             <span>🎯</span> Assessments ({countsByType.assessment})
@@ -229,8 +229,8 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
             onClick={() => setSelectedFilter("PRACTICE")}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
               selectedFilter === "PRACTICE"
-                ? "bg-purple-700 text-white shadow-xs"
-                : "border border-line bg-surface text-ink hover:bg-paper"
+                ? "bg-[#5546D7] text-white"
+                : "border border-[#CBD5E1] bg-white text-[#14213D] hover:bg-[#EEF1F5]"
             }`}
           >
             <span>💻</span> Practice ({countsByType.practice})
@@ -253,23 +253,23 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
           return (
             <div
               key={section.id}
-              className="overflow-hidden rounded-xl border border-line bg-surface shadow-xs transition hover:border-line/90"
+              className="overflow-hidden rounded-[16px] border border-[#E2E8F0] bg-white transition hover:border-[#CBD5E1]"
             >
               {/* Module Header Bar */}
               <button
                 type="button"
                 onClick={() => toggleSection(section.id)}
-                className="flex w-full items-center justify-between gap-4 bg-paper/60 p-4 text-left transition hover:bg-paper cursor-pointer"
+                className="flex w-full items-center justify-between gap-4 bg-[#FAFBFD] p-4 text-left transition hover:bg-[#EEF1F5]/70 cursor-pointer"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-brand-100 text-xs font-extrabold text-brand-700">
+                  <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-[8px] bg-[#E2DFFC] text-xs font-extrabold text-[#5546D7]">
                     {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-base font-bold text-ink truncate sm:text-lg">
+                    <h3 className="text-base font-bold text-[#14213D] truncate sm:text-lg">
                       {section.title}
                     </h3>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted">
+                    <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#475569]">
                       <span>
                         {section.lessons.length} {section.lessons.length === 1 ? "lesson" : "lessons"}
                       </span>
@@ -284,11 +284,11 @@ export function CourseCurriculum({ sections, courseTitle, isEnrolled }: CourseCu
                 </div>
 
                 <div className="flex items-center gap-2 flex-shrink-0">
-                  <span className="text-xs font-medium text-muted hidden sm:inline">
+                  <span className="text-xs font-medium text-[#475569] hidden sm:inline">
                     {isOpen ? "Collapse" : "Expand"}
                   </span>
                   <div
-                    className={`flex h-8 w-8 items-center justify-center rounded-full bg-surface border border-line text-ink transition-transform duration-200 ${
+                    className={`flex h-8 w-8 items-center justify-center rounded-full bg-white border border-[#E2E8F0] text-[#14213D] transition-transform duration-200 ${
                       isOpen ? "rotate-180" : "rotate-0"
                     }`}
                   >

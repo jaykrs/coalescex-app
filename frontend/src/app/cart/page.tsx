@@ -35,30 +35,32 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="text-center">
-        <p className="text-muted">Your cart is empty.</p>
-        <Link href="/courses" className="mt-3 inline-block text-brand-600 underline">
-          Browse courses
-        </Link>
+      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
+        <div className="rounded-[16px] border border-[#E2E8F0] bg-white p-10">
+          <p className="text-[#475569]">Your cart is empty.</p>
+          <Link href="/courses" className="mt-4 inline-block rounded-[10px] bg-[#5546D7] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4638C2] transition-colors">
+            Browse courses
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-12">
-      <h1 className="mb-6 text-2xl">Your cart</h1>
-      <div className="divide-y divide-line rounded-lg border border-line">
+    <div className="mx-auto max-w-2xl px-4 sm:px-6 py-12">
+      <h1 className="mb-6 text-[28px] font-extrabold text-[#14213D]">Your cart</h1>
+      <div className="divide-y divide-[#EEF1F5] rounded-[16px] border border-[#E2E8F0] bg-white overflow-hidden">
         {items.map((item) => (
-          <div key={item.id} className="flex items-center justify-between p-4">
+          <div key={item.id} className="flex items-center justify-between p-5">
             <div>
-              <p className="font-medium">{item.course.title}</p>
-              <p className="text-sm text-muted">{item.course.category.name}</p>
+              <p className="font-bold text-[#14213D]">{item.course.title}</p>
+              <p className="text-sm text-[#475569]">{item.course.category.name}</p>
             </div>
             <div className="flex items-center gap-4">
-              <span className="font-mono">₹{item.course.discountPrice ?? item.course.price}</span>
+              <span className="font-mono font-semibold text-[#14213D]">₹{item.course.discountPrice ?? item.course.price}</span>
               <button
                 onClick={() => removeFromCart(item.course.id)}
-                className="text-sm text-muted hover:text-danger"
+                className="text-sm font-medium text-[#475569] hover:text-[#A5251B] cursor-pointer"
               >
                 Remove
               </button>
@@ -67,17 +69,17 @@ export default function CartPage() {
         ))}
       </div>
 
-      <div className="mt-6 flex items-center justify-between">
-        <span className="text-lg">Total</span>
-        <span className="font-mono text-lg">₹{total.toFixed(2)}</span>
+      <div className="mt-6 flex items-center justify-between rounded-[12px] bg-[#EEF1F5] px-5 py-4">
+        <span className="text-base font-bold text-[#14213D]">Total</span>
+        <span className="font-mono text-lg font-extrabold text-[#14213D]">₹{total.toFixed(2)}</span>
       </div>
 
-      {error && <p className="mt-3 text-sm text-danger">{error}</p>}
+      {error && <p className="mt-3 text-sm font-medium text-[#A5251B]">{error}</p>}
 
       <button
         onClick={handleCheckout}
         disabled={checkingOut}
-        className="mt-6 w-full rounded bg-brand-600 py-3 text-white hover:bg-brand-700 disabled:opacity-50"
+        className="mt-6 w-full rounded-[10px] bg-[#5546D7] py-3.5 text-sm font-semibold text-white hover:bg-[#4638C2] active:bg-[#392CA6] disabled:opacity-50 transition-colors cursor-pointer"
       >
         {checkingOut ? "Redirecting to PayU…" : "Checkout with PayU"}
       </button>

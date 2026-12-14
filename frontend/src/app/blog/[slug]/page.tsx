@@ -93,7 +93,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
   });
 
   return (
-    <div className="bg-[#fcfbf9] min-h-screen py-10 sm:py-16">
+    <div className="bg-[#FAFBFD] min-h-screen py-10 sm:py-16">
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* BREADCRUMB NAVIGATION */}
         <nav className="flex items-center gap-2 text-xs text-muted">

@@ -72,41 +72,41 @@ export function CourseHero({
   // Reusable Badges Block
   const BadgesRow = (
     <div className="flex flex-wrap items-center gap-2.5 mb-3">
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-300">
-        🏷️ {course.category.name}
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFC857] px-3.5 py-1 text-xs font-bold text-[#14213D]">
+        {course.category.name}
       </span>
       {course.level && (
-        <span className="inline-flex items-center rounded-full bg-slate-800/80 border border-slate-700 px-3 py-1 text-xs font-medium text-slate-300">
-          📶 {course.level}
+        <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-medium text-[#E2E8F0]">
+          {course.level}
         </span>
       )}
-      <span className="inline-flex items-center rounded-full bg-slate-800/80 border border-slate-700 px-3 py-1 text-xs font-medium text-slate-300">
-        🌐 {course.language?.toUpperCase() ?? "EN"}
+      <span className="inline-flex items-center rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-medium text-[#E2E8F0]">
+        {course.language?.toUpperCase() ?? "EN"}
       </span>
     </div>
   );
 
   // Reusable Metadata Row
   const MetadataRow = (
-    <div className="pt-3 flex flex-wrap items-center gap-y-3 gap-x-5 text-sm text-slate-300 border-t border-slate-800/80">
+    <div className="pt-4 flex flex-wrap items-center gap-y-3 gap-x-5 text-sm text-[#CBD5E1] border-t border-white/15">
       <div className="flex items-center gap-2.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white text-xs font-bold uppercase shadow-xs">
+        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#5546D7] text-white text-xs font-bold uppercase">
           {instructorInitials}
         </div>
         <span className="font-semibold text-white">
           Taught by {course.instructor.firstName} {course.instructor.lastName}
         </span>
       </div>
-      <span className="text-slate-600">•</span>
+      <span className="text-white/30">•</span>
       <span>
-        📚 <strong className="text-white">{lessonCount}</strong> Lessons
+        <strong className="text-white">{lessonCount}</strong> Lessons
       </span>
-      <span className="text-slate-600">•</span>
+      <span className="text-white/30">•</span>
       <span>
-        👥 <strong className="text-white">{course._count?.enrollments ?? 0}</strong> Learners Enrolled
+        <strong className="text-white">{course._count?.enrollments ?? 0}</strong> Learners Enrolled
       </span>
-      <span className="text-slate-600">•</span>
-      <span>📜 Shareable Certificate</span>
+      <span className="text-white/30">•</span>
+      <span>Shareable Certificate</span>
     </div>
   );
 
@@ -114,10 +114,10 @@ export function CourseHero({
   const TuitionCard = (
     <div
       id="hero-cta"
-      className="w-full rounded-2xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-md p-6 sm:p-7 shadow-2xl space-y-5 text-white"
+      className="w-full rounded-[16px] border border-white/15 bg-[#1B2B4B] p-6 sm:p-7 shadow-xl space-y-5 text-white"
     >
       <div>
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#CBD5E1]">
           Course Tuition
         </span>
         <div className="mt-2 flex items-baseline gap-3 flex-wrap">
@@ -126,11 +126,11 @@ export function CourseHero({
               <span className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight">
                 ₹{course.discountPrice}
               </span>
-              <span className="text-lg text-slate-400 line-through font-mono">
+              <span className="text-lg text-[#94A3B8] line-through font-mono">
                 ₹{course.price}
               </span>
               {discountPercent !== null && (
-                <span className="rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 text-xs font-bold">
+                <span className="rounded-full bg-[#12AFA0]/20 text-[#12AFA0] border border-[#12AFA0]/40 px-2.5 py-0.5 text-xs font-bold">
                   {discountPercent}% OFF
                 </span>
               )}
@@ -147,7 +147,7 @@ export function CourseHero({
         <button
           type="button"
           onClick={() => router.push("/dashboard")}
-          className="w-full rounded-xl bg-blue-600 hover:bg-blue-500 py-3.5 text-base font-bold text-white shadow-lg shadow-blue-600/30 transition cursor-pointer"
+          className="w-full rounded-[10px] bg-[#5546D7] hover:bg-[#4638C2] active:bg-[#392CA6] py-3.5 text-base font-semibold text-white transition-colors duration-200 cursor-pointer"
         >
           Go to learning portal &rarr;
         </button>
@@ -156,20 +156,20 @@ export function CourseHero({
           type="button"
           onClick={onAddToCart}
           disabled={adding}
-          className="w-full rounded-xl bg-blue-600 hover:bg-blue-500 py-3.5 text-base font-bold text-white shadow-lg shadow-blue-600/30 disabled:opacity-50 transition cursor-pointer"
+          className="w-full rounded-[10px] bg-[#5546D7] hover:bg-[#4638C2] active:bg-[#392CA6] py-3.5 text-base font-semibold text-white disabled:opacity-50 transition-colors duration-200 cursor-pointer"
         >
           {adding ? "Adding to cart…" : "Enroll / Add to cart"}
         </button>
       )}
 
       {message && (
-        <p className="rounded-lg bg-slate-800/90 border border-slate-700 p-2.5 text-center text-xs font-medium text-blue-300">
+        <p className="rounded-[8px] bg-[#14213D] border border-white/15 p-2.5 text-center text-xs font-medium text-[#FFC857]">
           {message}
         </p>
       )}
 
       {/* Course Perks Checklist */}
-      <div className="border-t border-slate-800 pt-4 space-y-2.5 text-xs sm:text-sm text-slate-300">
+      <div className="border-t border-white/15 pt-4 space-y-2.5 text-xs sm:text-sm text-[#CBD5E1]">
         <div className="flex items-center gap-2.5">
           <span className="text-base">♾️</span>
           <span>Full lifetime access to curriculum</span>
@@ -194,7 +194,7 @@ export function CourseHero({
   const isBgPosition = position === "bg" && activeImageUrl;
   const bgStyle = isBgPosition
     ? {
-        backgroundImage: `linear-gradient(rgba(2, 6, 23, 0.90), rgba(15, 23, 42, 0.95)), url('${activeImageUrl}')`,
+        backgroundImage: `linear-gradient(rgba(20, 33, 61, 0.90), rgba(20, 33, 61, 0.96)), url('${activeImageUrl}')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }
@@ -203,13 +203,11 @@ export function CourseHero({
   return (
     <div
       style={bgStyle}
-      className={`w-full text-white border-b border-slate-800 shadow-md transition-all duration-300 ${
-        !isBgPosition
-          ? "bg-gradient-to-br from-[#020617] via-[#0f172a] to-[#1e1b4b]"
-          : ""
+      className={`w-full text-white border-b border-white/10 transition-all duration-200 ${
+        !isBgPosition ? "bg-[#14213D]" : ""
       }`}
     >
-      <div className="mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         {position === "left" && activeImageUrl ? (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Image */}

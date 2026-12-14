@@ -45,10 +45,10 @@ export function PolicyPageView({ slug }: PolicyPageViewProps) {
   ];
 
   return (
-    <div className="bg-[#fcfbf9] min-h-screen py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto bg-surface border border-line rounded-2xl p-6 sm:p-10 shadow-sm space-y-8">
+    <div className="bg-[#FAFBFD] min-h-screen py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto bg-white border border-[#E2E8F0] rounded-[16px] p-6 sm:p-10 space-y-8">
         {/* TOP TAB NAVIGATION FOR QUICK SWITCHING */}
-        <div className="border-b border-line pb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="border-b border-[#E2E8F0] pb-4 flex flex-wrap items-center justify-between gap-3">
           <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             {policyTabs.map((tab) => {
               const isActive =
@@ -61,10 +61,10 @@ export function PolicyPageView({ slug }: PolicyPageViewProps) {
                 <Link
                   key={tab.slug}
                   href={tab.href}
-                  className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium transition ${
+                  className={`rounded-[10px] px-3 py-1.5 text-xs sm:text-sm font-medium transition ${
                     isActive
-                      ? "bg-brand-600 text-white shadow-xs font-semibold"
-                      : "bg-paper text-muted hover:text-ink hover:bg-line/60 border border-line"
+                      ? "bg-[#5546D7] text-white font-semibold"
+                      : "bg-[#EEF1F5] text-[#475569] hover:text-[#14213D]"
                   }`}
                 >
                   {tab.label}

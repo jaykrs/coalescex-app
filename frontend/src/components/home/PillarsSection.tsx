@@ -4,23 +4,20 @@ import { PILLARS_OF_EXCELLENCE } from "@/data/home-data";
 
 export function PillarsSection() {
   return (
-    <section className="py-16 sm:py-24 bg-white border-t border-gray-150">
-      <div className="mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 sm:py-[72px] bg-[#FAFBFD]">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 lg:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/60 mb-3.5 shadow-xs">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#b58342]">
-              Academic & Career Disciplines
-            </span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+        <div className="mb-10 sm:mb-14">
+          <p className="text-[13px] font-semibold text-[#0A6B61] mb-2">
+            Academic &amp; Career Disciplines
+          </p>
+          <h2 className="text-[26px] sm:text-[36px] font-bold text-[#14213D] tracking-[-0.02em]">
             Our Pillars of Excellence
           </h2>
-          <div className="w-16 h-1 bg-[#cc9955] mx-auto mt-4 rounded-full" />
         </div>
 
         {/* 4 Alternating Blocks */}
-        <div className="space-y-12 sm:space-y-16 lg:space-y-24">
+        <div className="space-y-14 sm:space-y-[72px]">
           {PILLARS_OF_EXCELLENCE.map((pillar, idx) => {
             const isImageLeft = pillar.imagePosition === "left";
             const pillarNumber = `0${idx + 1}`;
@@ -28,11 +25,11 @@ export function PillarsSection() {
             return (
               <div
                 key={pillar.id}
-                className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-center"
+                className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center"
               >
                 {/* Image Column */}
                 <div
-                  className={`relative h-60 sm:h-80 md:h-96 lg:h-105 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-gray-100 ring-1 ring-black/5 group ${
+                  className={`md:col-span-6 relative h-64 sm:h-80 md:h-[380px] rounded-[16px] overflow-hidden border border-[#E2E8F0] bg-[#D2F0EC]/40 group ${
                     isImageLeft ? "md:order-1" : "md:order-2"
                   }`}
                 >
@@ -41,50 +38,46 @@ export function PillarsSection() {
                     alt={pillar.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="object-cover group-hover:scale-[1.02] transition-transform duration-200 ease-out"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent opacity-40" />
                 </div>
 
                 {/* Content Column */}
                 <div
-                  className={`space-y-5 ${
+                  className={`md:col-span-6 space-y-4 ${
                     isImageLeft ? "md:order-2" : "md:order-1"
                   }`}
                 >
-                  {/* Pillar Index Badge */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-gray-100 text-xs font-bold text-gray-700 uppercase tracking-widest">
-                    <span>Pillar {pillarNumber}</span>
-                  </div>
+                  <span className="inline-block rounded-full bg-[#EEF1F5] px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-[#14213D]">
+                    Pillar {pillarNumber}
+                  </span>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold text-gray-950 leading-tight tracking-tight">
+                  <h3 className="text-[24px] sm:text-[32px] font-bold text-[#14213D] leading-[1.2] tracking-[-0.015em]">
                     {pillar.title}
                   </h3>
 
                   {pillar.tagline && (
-                    <div className="text-sm sm:text-base font-semibold text-[#b58342] italic">
+                    <div className="text-[14px] sm:text-[15px] font-semibold text-[#0A6B61]">
                       {pillar.tagline}
                     </div>
                   )}
 
-                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-normal">
+                  <p className="text-[15px] sm:text-[16px] text-[#475569] leading-[1.6] font-normal">
                     {pillar.description}
                   </p>
 
                   {pillar.bulletGroups.map((group, gIdx) => (
-                    <div key={gIdx} className="space-y-2.5 pt-2">
+                    <div key={gIdx} className="pt-2">
                       {group.heading && (
-                        <h4 className="text-xs sm:text-sm font-bold text-gray-900 uppercase tracking-wide">
+                        <h4 className="text-[13px] font-bold text-[#14213D] uppercase tracking-wide mb-2">
                           {group.heading}
                         </h4>
                       )}
-                      <ul className="space-y-2 text-xs sm:text-sm text-gray-700">
+                      <ul className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0] text-[14px] text-[#14213D]">
                         {group.items.map((item, iIdx) => (
-                          <li key={iIdx} className="flex items-start gap-2.5 leading-snug">
-                            <span className="w-4 h-4 rounded-full bg-amber-100 text-[#b58342] flex items-center justify-center shrink-0 mt-0.5 font-bold text-[10px]">
-                              ✓
-                            </span>
-                            <span>{item}</span>
+                          <li key={iIdx} className="flex items-start gap-2.5 py-2.5 leading-snug">
+                            <span className="text-[#0A6B61] font-bold shrink-0">✓</span>
+                            <span className="text-[#475569]">{item}</span>
                           </li>
                         ))}
                       </ul>
@@ -92,8 +85,8 @@ export function PillarsSection() {
                   ))}
 
                   {pillar.closingTagline && (
-                    <div className="pt-3">
-                      <div className="inline-block px-3.5 py-1.5 rounded-lg bg-amber-50/80 border-l-3 border-[#cc9955] text-xs sm:text-sm font-semibold text-gray-900">
+                    <div className="pt-2">
+                      <div className="inline-block px-3.5 py-2 rounded-[8px] bg-[#D2F0EC]/45 border-l-4 border-[#12AFA0] text-[14px] font-semibold text-[#14213D]">
                         {pillar.closingTagline}
                       </div>
                     </div>
@@ -103,8 +96,6 @@ export function PillarsSection() {
             );
           })}
         </div>
-
-        <div className="w-24 h-0.5 bg-[#cc9955] mx-auto mt-20" />
       </div>
     </section>
   );

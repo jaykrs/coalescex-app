@@ -68,33 +68,33 @@ export default function BlogListingPage() {
   };
 
   return (
-    <div className="bg-[#fcfbf9] min-h-screen">
+    <div className="bg-[#FAFBFD] min-h-screen">
       {/* HERO SECTION */}
-      <section className="border-b border-line bg-surface/70 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full bg-brand-50 border border-brand-100 px-3.5 py-1 text-xs font-semibold text-brand-700">
+      <section className="border-b border-[#E2E8F0] bg-[#EEF1F5]/60 py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1240px] mx-auto text-center space-y-4">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#FFC857] px-3.5 py-1 text-xs font-bold text-[#14213D]">
             <span>✨</span>
             <span>Coalescex Publications &amp; Engineering Blog</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight font-display">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#14213D] tracking-tight">
             Insights, Architecture &amp; Tech Guides
           </h1>
 
-          <p className="text-sm sm:text-base text-muted max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#475569] max-w-2xl mx-auto leading-relaxed">
             Curated articles on modern web development, artificial intelligence, scalable cloud systems,
             and software engineering career roadmaps from industry practitioners.
           </p>
 
           {/* Search Bar */}
           <div className="pt-4 max-w-xl mx-auto">
-            <form onSubmit={handleSearchSubmit} className="relative flex items-center shadow-xs">
+            <form onSubmit={handleSearchSubmit} className="relative flex items-center">
               <input
                 type="text"
                 placeholder="Search articles, keywords, topics..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="w-full rounded-full border border-line bg-surface py-3 pl-5 pr-28 text-sm text-ink placeholder:text-muted focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition"
+                className="w-full rounded-[8px] border border-[#CBD5E1] bg-white py-3 pl-4 pr-28 text-sm text-[#14213D] placeholder:text-[#64748B] focus:border-[#5546D7] focus:outline-none transition"
               />
               {searchInput && (
                 <button
@@ -104,14 +104,14 @@ export default function BlogListingPage() {
                     setSearch("");
                     setPage(1);
                   }}
-                  className="absolute right-24 text-xs text-muted hover:text-ink"
+                  className="absolute right-24 text-xs text-[#475569] hover:text-[#14213D]"
                 >
                   ✕
                 </button>
               )}
               <button
                 type="submit"
-                className="absolute right-1.5 rounded-full bg-brand-600 px-5 py-2 text-xs font-semibold text-white hover:bg-brand-700 transition shadow-xs"
+                className="absolute right-1.5 rounded-[8px] bg-[#5546D7] px-5 py-2 text-xs font-semibold text-white hover:bg-[#4638C2] transition-colors cursor-pointer"
               >
                 Search
               </button>
@@ -126,10 +126,10 @@ export default function BlogListingPage() {
                 setSelectedCategory("ALL");
                 setPage(1);
               }}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
                 selectedCategory === "ALL"
-                  ? "bg-brand-600 text-white shadow-xs"
-                  : "bg-surface text-muted hover:text-ink hover:bg-paper border border-line"
+                  ? "bg-[#5546D7] text-white"
+                  : "bg-white text-[#14213D] hover:bg-[#EEF1F5] border border-[#CBD5E1]"
               }`}
             >
               All Articles
@@ -142,10 +142,10 @@ export default function BlogListingPage() {
                   setSelectedCategory(cat);
                   setPage(1);
                 }}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-brand-600 text-white shadow-xs"
-                    : "bg-surface text-muted hover:text-ink hover:bg-paper border border-line"
+                    ? "bg-[#5546D7] text-white"
+                    : "bg-white text-[#14213D] hover:bg-[#EEF1F5] border border-[#CBD5E1]"
                 }`}
               >
                 {cat}
@@ -156,7 +156,7 @@ export default function BlogListingPage() {
       </section>
 
       {/* MAIN CONTENT AREA */}
-      <main className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-[1240px] mx-auto py-12 px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Active Filter Indicator */}
         {(search || selectedCategory !== "ALL") && (
           <div className="flex items-center justify-between bg-surface border border-line rounded-xl px-4 py-3 text-xs sm:text-sm">
@@ -458,7 +458,7 @@ export default function BlogListingPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

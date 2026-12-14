@@ -61,18 +61,18 @@ function InstructorCoursesList() {
         </div>
       )}
 
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-ink">My Courses</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#14213D]">My Courses</h1>
         <div className="flex items-center gap-3">
           <Link
             href="/instructor/seo"
-            className="rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink hover:bg-paper transition flex items-center gap-1.5 shadow-xs"
+            className="rounded-[10px] border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-semibold text-[#14213D] hover:bg-[#EEF1F5] transition flex items-center gap-1.5"
           >
             <span>🔍 Manage SEO</span>
           </Link>
           <Link
             href="/instructor/courses/new"
-            className="rounded-lg bg-brand-600 px-4 py-2 text-sm text-white hover:bg-brand-700 font-medium shadow-xs"
+            className="rounded-[10px] bg-[#5546D7] px-4 py-2 text-sm text-white hover:bg-[#4638C2] font-semibold transition-colors"
           >
             + New course
           </Link>

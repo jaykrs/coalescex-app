@@ -5,7 +5,7 @@ import React from "react";
 export function FloatingSocialBar() {
   return (
     <div
-      className="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col shadow-xl rounded-l-xl overflow-hidden bg-white/95 backdrop-blur-md border-l border-t border-b border-gray-200/80"
+      className="fixed right-3 bottom-4 sm:bottom-auto sm:right-0 sm:top-1/2 sm:-translate-y-1/2 z-50 flex flex-row sm:flex-col shadow-lg rounded-[12px] sm:rounded-r-none sm:rounded-l-[12px] overflow-hidden bg-white/95 backdrop-blur-md border border-[#E2E8F0] sm:border-r-0"
       aria-label="Quick contact and social links"
     >
       {/* WhatsApp */}

@@ -4,62 +4,62 @@ import { COURSE_CARDS } from "@/data/home-data";
 
 export function CoursesSection() {
   return (
-    <section className="py-12 sm:py-20 lg:py-24 mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="text-center mx-auto mb-10 sm:mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/60 mb-3.5 shadow-xs">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#b58342]">
-            Curated Programs
-          </span>
+    <section className="py-14 sm:py-[72px] bg-[#EEF1F5]">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-10 sm:mb-12">
+          <div>
+            <span className="inline-block rounded-full bg-[#FFC857] px-3 py-1 text-[12px] font-bold text-[#14213D] mb-3">
+              Curated Programs
+            </span>
+            <h2 className="text-[26px] sm:text-[36px] font-bold text-[#14213D] tracking-[-0.02em]">
+              Courses Tailored to your Learning Goals
+            </h2>
+          </div>
         </div>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-          Courses Tailored to your Learning Goals
-        </h2>
-        <div className="w-16 h-1 bg-[#cc9955] mx-auto mt-4 rounded-full" />
-      </div>
 
-      {/* 8 Course Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-7 max-w-md sm:max-w-none mx-auto">
-        {COURSE_CARDS.map((course) => (
-          <Link
-            key={course.id}
-            href={course.href}
-            className="group relative bg-white rounded-2xl p-5 sm:p-7 border border-gray-150/90 shadow-xs hover:shadow-xl hover:-translate-y-1.5 hover:border-amber-300/80 transition-all duration-300 flex flex-col items-center text-center overflow-hidden"
-          >
-            {/* Top accent bar on hover */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-[#cc9955] to-[#eb9a00] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        {/* 8 Course Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {COURSE_CARDS.map((course) => (
+            <Link
+              key={course.id}
+              href={course.href}
+              className="group bg-white rounded-[16px] p-6 border border-[#E2E8F0] hover:border-[#5546D7]/50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-[12px] bg-[#EEF1F5] flex items-center justify-center shrink-0 p-2.5 text-[#14213D] group-hover:text-[#5546D7] group-hover:bg-[#5546D7]/10 transition-colors duration-200">
+                    <div
+                      className="w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full [&>svg]:fill-current"
+                      dangerouslySetInnerHTML={{ __html: course.svg }}
+                    />
+                  </div>
+                </div>
 
-            {/* SVG Icon Container */}
-            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-amber-50/70 border border-amber-100/80 flex items-center justify-center shrink-0 mb-5 p-3.5 text-gray-800 group-hover:scale-105 group-hover:text-[#cc9955] group-hover:bg-amber-100/50 transition-all duration-300">
-              <div
-                className="w-full h-full flex items-center justify-center"
-                dangerouslySetInnerHTML={{ __html: course.svg }}
-              />
-            </div>
+                <h3 className="text-[20px] font-bold text-[#14213D] group-hover:text-[#5546D7] transition-colors mb-2 tracking-[-0.01em] leading-snug">
+                  {course.title}
+                </h3>
 
-            <h3 className="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-[#b58342] transition-colors mb-2.5 tracking-tight">
-              {course.title}
-            </h3>
+                <p className="text-[14px] sm:text-[15px] text-[#475569] leading-[1.55] font-normal">
+                  {course.desc}
+                </p>
+              </div>
 
-            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed grow font-normal">
-              {course.desc}
-            </p>
-
-            {/* Subtle interactive affordance */}
-            <div className="mt-5 pt-4 border-t border-gray-100 w-full flex items-center justify-center gap-1.5 text-xs font-semibold text-[#b58342] group-hover:text-[#976a2e] transition-colors">
-              <span>View Course</span>
-              <svg
-                className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2.5}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-              </svg>
-            </div>
-          </Link>
-        ))}
+              <div className="mt-5 pt-4 border-t border-[#EEF1F5] flex items-center gap-1.5 text-[14px] font-semibold text-[#5546D7] group-hover:text-[#4638C2] transition-colors">
+                <span>View Course</span>
+                <svg
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -161,9 +161,9 @@ export default function CourseDetailPage() {
       />
 
       {visibleTabs.length > 0 && (
-        <div className="sticky top-0 z-40 w-full border-b border-line/80 bg-surface/95 backdrop-blur-md shadow-xs transition-all">
-          <div className="mx-auto  px-6 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between gap-3 sm:gap-6 py-2 sm:py-2.5">
+        <div className="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md transition-all">
+          <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between gap-3 sm:gap-6 py-2.5">
               {/* Navigation Tabs */}
               <nav className="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
                 {visibleTabs.map((tab) => {
@@ -173,27 +173,27 @@ export default function CourseDetailPage() {
                       key={tab.id}
                       type="button"
                       onClick={() => scrollToSection(tab.id)}
-                      className={`group relative flex items-center gap-1.5 sm:gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold tracking-tight transition-all duration-150 cursor-pointer whitespace-nowrap ${
+                      className={`group relative flex items-center gap-1.5 sm:gap-2 rounded-[10px] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold tracking-tight transition-all duration-150 cursor-pointer whitespace-nowrap ${
                         isActive
-                          ? "bg-brand-50 text-brand-700 shadow-xs ring-1 ring-brand-200/80"
-                          : "text-ink/75 hover:bg-paper hover:text-ink"
+                          ? "bg-[#5546D7]/10 text-[#5546D7]"
+                          : "text-[#475569] hover:bg-[#EEF1F5] hover:text-[#14213D]"
                       }`}
                     >
                       <span className="text-sm sm:text-base leading-none">{tab.icon}</span>
                       <span>{tab.label}</span>
                       {tab.badge && (
                         <span
-                          className={`rounded-full px-1.5 py-0.2 text-[10px] sm:text-[11px] font-mono font-bold transition-colors ${
+                          className={`rounded-full px-1.5 py-0.5 text-[10px] sm:text-[11px] font-mono font-bold transition-colors ${
                             isActive
-                              ? "bg-brand-600 text-white"
-                              : "bg-paper border border-line text-muted group-hover:border-brand-300 group-hover:text-brand-700"
+                              ? "bg-[#5546D7] text-white"
+                              : "bg-[#EEF1F5] text-[#475569] group-hover:text-[#14213D]"
                           }`}
                         >
                           {tab.badge}
                         </span>
                       )}
                       {isActive && (
-                        <span className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-brand-600" />
+                        <span className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-[#5546D7]" />
                       )}
                     </button>
                   );
@@ -205,17 +205,17 @@ export default function CourseDetailPage() {
                 {/* Price Display */}
                 <div className="hidden sm:flex flex-col items-end leading-tight">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="font-mono text-base sm:text-lg font-extrabold tracking-tight text-ink">
+                    <span className="font-mono text-base sm:text-lg font-extrabold tracking-tight text-[#14213D]">
                       ₹{course.discountPrice ?? course.price}
                     </span>
                     {course.discountPrice && (
-                      <span className="font-mono text-xs text-muted line-through">
+                      <span className="font-mono text-xs text-[#64748B] line-through">
                         ₹{course.price}
                       </span>
                     )}
                   </div>
                   {discountPercent !== null && (
-                    <span className="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wide">
+                    <span className="text-[10px] font-extrabold text-[#0A6B61] uppercase tracking-wide">
                       Save {discountPercent}% today
                     </span>
                   )}
@@ -226,7 +226,7 @@ export default function CourseDetailPage() {
                   <button
                     type="button"
                     onClick={() => router.push("/dashboard")}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-slate-800 transition-all cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#14213D] px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#1E2F54] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>🎓</span>
                     <span>Go to Course</span>
@@ -236,7 +236,7 @@ export default function CourseDetailPage() {
                   <button
                     type="button"
                     onClick={() => router.push("/cart")}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-emerald-600/20 hover:shadow-lg transition-all cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#12AFA0] hover:bg-[#0A6B61] px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>🛒</span>
                     <span>View in Cart</span>
@@ -247,7 +247,7 @@ export default function CourseDetailPage() {
                     type="button"
                     onClick={handleAddToCart}
                     disabled={adding}
-                    className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-blue-600/25 hover:shadow-lg hover:shadow-blue-600/35 active:scale-[0.98] disabled:opacity-50 transition-all cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 sm:gap-2 rounded-[10px] bg-[#5546D7] hover:bg-[#4638C2] active:bg-[#392CA6] px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {adding ? (
                       <>
@@ -295,18 +295,18 @@ export default function CourseDetailPage() {
       {/* ============================================================ */}
       {/* 3. MAIN CONTENT BODY (Spacious & Sequential Sections)         */}
       {/* ============================================================ */}
-      <div className="mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Main Column: All content sections are visible sequentially */}
-          <div className="lg:col-span-8 space-y-14">
+          <div className="lg:col-span-8 space-y-12">
             {/* SECTION: ABOUT (Section 4 Data) */}
             {course.description && (
               <section id="about" className="scroll-mt-24">
-                <h2 className="mb-4 text-2xl font-bold text-ink border-b border-line pb-2">
+                <h2 className="mb-4 text-2xl font-bold text-[#14213D] border-b border-[#E2E8F0] pb-2">
                   About this course
                 </h2>
                 <div
-                  className="prose-content max-w-none text-ink/90 [&_h1]:mb-3 [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:mt-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mb-2 [&_h3]:mt-3 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:mb-3 [&_p]:leading-relaxed [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-1 [&_blockquote]:my-3 [&_blockquote]:border-l-4 [&_blockquote]:border-brand-600 [&_blockquote]:pl-4 [&_blockquote]:italic [&_pre]:my-3 [&_pre]:rounded-md [&_pre]:bg-line/40 [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-sm [&_a]:text-brand-600 [&_a]:underline"
+                  className="prose-content max-w-none text-[#475569] [&_h1]:mb-3 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-[#14213D] [&_h2]:mb-2 [&_h2]:mt-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-[#14213D] [&_h3]:mb-2 [&_h3]:mt-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-[#14213D] [&_p]:mb-3 [&_p]:leading-relaxed [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-1 [&_blockquote]:my-3 [&_blockquote]:border-l-4 [&_blockquote]:border-[#5546D7] [&_blockquote]:pl-4 [&_blockquote]:italic [&_pre]:my-3 [&_pre]:rounded-[8px] [&_pre]:bg-[#EEF1F5] [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-sm [&_a]:text-[#5546D7] [&_a]:underline"
                   dangerouslySetInnerHTML={{ __html: course.description }}
                 />
               </section>
@@ -315,11 +315,11 @@ export default function CourseDetailPage() {
             {/* SECTION: OUTCOMES (Section 6 Data) */}
             {course.outcomesHtml && (
               <section id="outcomes" className="scroll-mt-24">
-                <h2 className="mb-4 text-2xl font-bold text-ink border-b border-line pb-2">
+                <h2 className="mb-4 text-2xl font-bold text-[#14213D] border-b border-[#E2E8F0] pb-2">
                   Course Outcomes
                 </h2>
                 <div
-                  className="overflow-hidden rounded-xl"
+                  className="overflow-hidden rounded-[16px]"
                   dangerouslySetInnerHTML={{ __html: course.outcomesHtml }}
                 />
               </section>
@@ -328,11 +328,11 @@ export default function CourseDetailPage() {
             {/* SECTION: ACCESSORIES (Section 7 Data) */}
             {course.accessoriesHtml && (
               <section id="accessories" className="scroll-mt-24">
-                <h2 className="mb-4 text-2xl font-bold text-ink border-b border-line pb-2">
+                <h2 className="mb-4 text-2xl font-bold text-[#14213D] border-b border-[#E2E8F0] pb-2">
                   Course Accessories &amp; Inclusions
                 </h2>
                 <div
-                  className="overflow-hidden rounded-xl"
+                  className="overflow-hidden rounded-[16px]"
                   dangerouslySetInnerHTML={{ __html: course.accessoriesHtml }}
                 />
               </section>
@@ -355,47 +355,47 @@ export default function CourseDetailPage() {
 
           {/* Right Column: Instructor Summary & Course Specs Card */}
           <aside className="lg:col-span-4 space-y-6">
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs space-y-4">
-              <h3 className="text-base font-bold text-ink border-b border-line pb-2">
+            <div className="rounded-[16px] border border-[#E2E8F0] bg-white p-6 space-y-4">
+              <h3 className="text-base font-bold text-[#14213D] border-b border-[#EEF1F5] pb-2">
                 Instructor
               </h3>
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-700 text-base font-bold uppercase">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E2DFFC] text-[#5546D7] text-base font-bold uppercase">
                   {course.instructor.firstName[0]}
                   {course.instructor.lastName[0]}
                 </div>
                 <div>
-                  <h4 className="font-semibold text-ink text-sm">
+                  <h4 className="font-semibold text-[#14213D] text-sm">
                     {course.instructor.firstName} {course.instructor.lastName}
                   </h4>
-                  <p className="text-xs text-muted">Course Author &amp; Mentor</p>
+                  <p className="text-xs text-[#475569]">Course Author &amp; Mentor</p>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs space-y-3">
-              <h3 className="text-base font-bold text-ink border-b border-line pb-2">
+            <div className="rounded-[16px] border border-[#5546D7]/50 bg-white p-6 space-y-3">
+              <h3 className="text-base font-bold text-[#14213D] border-b border-[#EEF1F5] pb-2">
                 Course Details
               </h3>
-              <div className="space-y-2 text-xs text-muted">
-                <div className="flex justify-between py-1 border-b border-line/50">
-                  <span className="font-medium text-ink">Format</span>
+              <div className="space-y-2 text-xs text-[#475569]">
+                <div className="flex justify-between py-1.5 border-b border-[#EEF1F5]">
+                  <span className="font-semibold text-[#14213D]">Format</span>
                   <span>{course.type}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-line/50">
-                  <span className="font-medium text-ink">Level</span>
+                <div className="flex justify-between py-1.5 border-b border-[#EEF1F5]">
+                  <span className="font-semibold text-[#14213D]">Level</span>
                   <span>{course.level ?? "All Levels"}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-line/50">
-                  <span className="font-medium text-ink">Language</span>
+                <div className="flex justify-between py-1.5 border-b border-[#EEF1F5]">
+                  <span className="font-semibold text-[#14213D]">Language</span>
                   <span>{course.language?.toUpperCase() ?? "English"}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-line/50">
-                  <span className="font-medium text-ink">Lessons</span>
+                <div className="flex justify-between py-1.5 border-b border-[#EEF1F5]">
+                  <span className="font-semibold text-[#14213D]">Lessons</span>
                   <span>{lessonCount} Total</span>
                 </div>
-                <div className="flex justify-between py-1">
-                  <span className="font-medium text-ink">Enrolled</span>
+                <div className="flex justify-between py-1.5">
+                  <span className="font-semibold text-[#14213D]">Enrolled</span>
                   <span>{course._count?.enrollments ?? 0} Students</span>
                 </div>
               </div>

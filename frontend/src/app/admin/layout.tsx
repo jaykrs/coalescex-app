@@ -15,37 +15,39 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <RequireRole role="ADMIN">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-line pb-4">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-ink">Admin Dashboard</h1>
-            <p className="text-xs sm:text-sm text-muted mt-1">
-              Manage platform courses, blog publications, and newsletter subscribers.
-            </p>
+      <div className="bg-[#FAFBFD] min-h-[calc(100vh-160px)]">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8 py-8">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-[16px] bg-[#14213D] p-5 sm:p-6 text-white">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-white">Admin Dashboard</h1>
+              <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1">
+                Manage platform courses, blog publications, and newsletter subscribers.
+              </p>
+            </div>
+            <nav className="flex flex-wrap items-center gap-2">
+              {navLinks.map((link) => {
+                const isActive =
+                  link.href === "/admin"
+                    ? pathname === "/admin"
+                    : pathname.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`rounded-[10px] px-3.5 py-2 text-xs sm:text-sm font-semibold transition ${
+                      isActive
+                        ? "bg-[#5546D7] text-white"
+                        : "bg-white/10 text-[#E2E8F0] hover:bg-white/15 hover:text-white"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
           </div>
-          <nav className="flex items-center gap-2">
-            {navLinks.map((link) => {
-              const isActive =
-                link.href === "/admin"
-                  ? pathname === "/admin"
-                  : pathname.startsWith(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition ${
-                    isActive
-                      ? "bg-brand-600 text-white shadow-xs"
-                      : "bg-surface text-muted hover:text-ink hover:bg-paper border border-line"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+          {children}
         </div>
-        {children}
       </div>
     </RequireRole>
   );

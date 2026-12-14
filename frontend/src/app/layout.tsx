@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 import { AuthProvider } from "@/lib/auth-context";
 import { CartProvider } from "@/lib/cart-context";
 import { QueryProvider } from "@/lib/query-provider";
@@ -113,7 +121,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={plusJakartaSans.variable}>
       <head>
         <ConsentModeInit />
         <script
@@ -127,7 +135,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <CartProvider>
               <CookieConsentProvider>
                 <Header />
-                <main className="min-h-screen">{children}</main>
+                <main className="min-h-screen figma-theme font-jakarta">{children}</main>
                 <Footer />
                 <CookieConsentBanner />
                 <CookiePreferencesModal />
