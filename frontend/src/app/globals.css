@@ -41,3 +41,26 @@ textarea:focus-visible {
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
 }
+
+/* Figma Design System scope — strictly applied to <main> between Header and Footer */
+.figma-theme {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  background-color: #FAFBFD;
+  color: #14213D;
+}
+
+.figma-theme h1,
+.figma-theme h2,
+.figma-theme h3,
+.figma-theme h4 {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+.figma-theme a:focus-visible,
+.figma-theme button:focus-visible,
+.figma-theme input:focus-visible,
+.figma-theme select:focus-visible,
+.figma-theme textarea:focus-visible {
+  outline: 2px solid #14213D;
+  outline-offset: 2px;
+}
